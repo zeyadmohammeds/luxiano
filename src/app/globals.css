@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-deep: #090909;
+  --color-bg-charcoal: #171717;
+  --color-bg-elevated: #1e1e1e;
+  --color-brand-burgundy: #741e25;
+  --color-brand-burgundy-hover: #8b242d;
+  --color-brand-burgundy-dark: #481319;
+  --color-text-primary: #f0ece5;
+  --color-text-muted: #a5a19c;
+
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-arabic), var(--font-manrope), sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #090909;
+    color: #f0ece5;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic), var(--font-sans);
+  }
+
+  body {
+    background-color: #090909;
+    color: #f0ece5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #741e25;
+    color: #f0ece5;
+  }
+}
+
+/* Editorial slanted display headline matching LUXIANO brand direction */
+.display-slant {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: 0.015em;
+  line-height: 0.92;
+}
+
+.display-headline {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+}
+
+/* Subtle architectural noise texture for flat dark editorial surfaces */
+.concrete-grain {
+  background-image: radial-gradient(
+    rgba(240, 236, 229, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #741e25;
+}
